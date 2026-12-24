@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ja">
 <head>
@@ -9,126 +10,344 @@
 <meta name="apple-mobile-web-app-title" content="よてい">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="style.css">
-<title>よてい ♡</title>
+<title>little days ♡</title>
 </head>
+
 <body>
 <div class="app-shell">
+
   <header class="top">
     <div>
-      <div class="eyebrow">୨୧ MY LOVELY DAYS ୨୧</div>
+      <div class="eyebrow">୨୧ little days ୨୧</div>
       <h1>よてい <span>♡</span></h1>
     </div>
-    <button class="icon-btn" id="settingsBtn" aria-label="設定">⚙</button>
+    <button class="icon-btn" id="settingsBtn" aria-label="せってい">⚙</button>
   </header>
 
   <nav class="tabs" aria-label="ページ">
-    <button class="tab active" data-page="schedule">♡ 予定管理</button>
-    <button class="tab" data-page="diary">✿ 日記</button>
-    <button class="tab" data-page="character">୨୧ キャラ</button>
+    <button class="tab active" data-page="schedule">♡ よてい</button>
+    <button class="tab" data-page="diary">✿ にっき</button>
+    <button class="tab" data-page="character">୨୧ うちのこ</button>
   </nav>
 
   <main>
+
+    <!-- よてい -->
     <section class="page active" id="schedule">
+
       <div class="section-heading">
-        <div><p class="eyebrow">YOUR LITTLE PLANS</p><h2>予定管理</h2></div>
+        <div>
+          <p class="eyebrow">little plans ♡</p>
+          <h2>よてい</h2>
+        </div>
         <span class="flower">✿</span>
       </div>
+
       <div class="date-card">
-        <div><div class="small-label">TODAY</div><strong id="todayLabel"></strong></div>
+        <div>
+          <div class="small-label">きょう</div>
+          <strong id="todayLabel"></strong>
+        </div>
         <div class="date-heart">♡</div>
       </div>
+
       <div class="panel">
-        <div class="panel-title"><h3>今日の予定</h3><button class="text-btn" id="addEventBtn">＋ 予定を追加</button></div>
+        <div class="panel-title">
+          <h3>きょうのよてい</h3>
+          <button class="text-btn" id="addEventBtn">＋ よていをふやす</button>
+        </div>
         <div id="eventList" class="event-list"></div>
       </div>
+
       <div class="panel">
-        <div class="panel-title"><h3>ToDoリスト</h3><span class="tiny">小さなことから ♡</span></div>
-        <form id="todoForm" class="inline-form"><input id="todoInput" maxlength="100" placeholder="やることを追加…" required><button class="pink-btn">追加</button></form>
+        <div class="panel-title">
+          <h3>やること</h3>
+          <span class="tiny">ちいさなことからこつこつ ♡</span>
+        </div>
+
+        <form id="todoForm" class="inline-form">
+          <input id="todoInput" maxlength="100" placeholder="やることをかきかき…" required>
+          <button class="pink-btn">追加 ♡</button>
+        </form>
+
         <ul id="todoList" class="todo-list"></ul>
       </div>
+
       <div class="two-panels">
-        <button class="mini-panel" data-quick="shopping"><span>🛍️</span><b>買い物リスト</b><small>忘れもの防止に</small></button>
-        <button class="mini-panel" data-quick="meds"><span>♡</span><b>お薬記録</b><small>毎日の記録</small></button>
+        <button class="mini-panel" data-quick="shopping">
+          <span>🛍️</span>
+          <b>おかいもの</b>
+          <small>かいわすれ防止っ ♡</small>
+        </button>
+
+        <button class="mini-panel" data-quick="meds">
+          <span>♡</span>
+          <b>おくすり</b>
+          <small>ちゃんと飲めたかな？</small>
+        </button>
       </div>
-      <div class="cameo" id="scheduleCameo"><span class="cameo-ribbon">୨୧</span><div><b>あれ？ここにいたの？</b><p>今日も自分のペースで過ごしているみたい。</p></div><span class="cameo-doodle">♡</span></div>
+
+      <div class="cameo" id="scheduleCameo">
+        <span class="cameo-ribbon">୨୧</span>
+        <div>
+          <b>あれ？ここにいたの？</b>
+          <p>うちのこも、きょうをのんびり過ごしているみたい。</p>
+        </div>
+        <span class="cameo-doodle">♡</span>
+      </div>
+
     </section>
 
+
+    <!-- にっき -->
     <section class="page" id="diary">
-      <div class="section-heading"><div><p class="eyebrow">A PAGE OF MY DAY</p><h2>日記</h2></div><span class="flower">✿</span></div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">a page of my day</p>
+          <h2>にっき</h2>
+        </div>
+        <span class="flower">✿</span>
+      </div>
+
       <div class="panel diary-panel">
-        <label for="diaryDate">日付</label><input type="date" id="diaryDate">
-        <label for="diaryTitle">タイトル</label><input id="diaryTitle" maxlength="80" placeholder="今日のタイトル…">
-        <label for="diaryText">今日のできごと</label><textarea id="diaryText" rows="8" placeholder="今日はどんな一日だった？&#10;好きなことを自由に書いてね。"></textarea>
-        <button class="pink-btn full" id="saveDiary">日記を保存する ♡</button>
-        <p class="tiny" id="diaryStatus" aria-live="polite">この端末に保存されます。</p>
+
+        <label for="diaryDate">ひづけ</label>
+        <input type="date" id="diaryDate">
+
+        <label for="diaryTitle">たいとる</label>
+        <input id="diaryTitle" maxlength="80" placeholder="きょうのなまえ…">
+
+        <label for="diaryText">きょうのできごと</label>
+        <textarea id="diaryText" rows="8" placeholder="きょうはどんな一日だった？&#10;うれしかったことも、なんでもないことも。&#10;すきなように書いてね ♡"></textarea>
+
+        <button class="pink-btn full" id="saveDiary">にっきをとじる ♡</button>
+
+        <p class="tiny" id="diaryStatus" aria-live="polite">この端末にたいせつにほぞんするよ ♡</p>
       </div>
-      <div class="cameo diary-cameo"><span class="cameo-ribbon">♡</span><div><b>しずかな午後</b><p>日記帳のそばで、ちょこんとひと休み。</p></div></div>
-      <div class="panel"><div class="panel-title"><h3>過去の日記</h3></div><div id="diaryHistory" class="history-list"></div></div>
+
+      <div class="cameo diary-cameo">
+        <span class="cameo-ribbon">♡</span>
+        <div>
+          <b>しずかな午後</b>
+          <p>にっき帳のそばで、ちょこんとひと休み。</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <h3>これまでのにっき</h3>
+        </div>
+        <div id="diaryHistory" class="history-list"></div>
+      </div>
+
     </section>
 
+
+    <!-- うちのこ -->
     <section class="page" id="character">
-      <div class="section-heading"><div><p class="eyebrow">A LITTLE LIFE</p><h2>キャラ</h2></div><span class="flower">✿</span></div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">a little life</p>
+          <h2>うちのこ</h2>
+        </div>
+        <span class="flower">✿</span>
+      </div>
+
       <div class="room-card">
-        <div class="room-window"><span>☼</span><span>♡</span></div>
+
+        <div class="room-window">
+          <span>☼</span>
+          <span>♡</span>
+        </div>
+
         <div class="room-art" id="characterStage">
-          <div class="placeholder-character" id="characterPlaceholder"><span>୨୧</span><b>あなたの子</b><small>イラストを登録してね</small></div>
-          <img id="characterImage" alt="登録したキャラクター" hidden>
+
+          <div class="placeholder-character" id="characterPlaceholder">
+            <span>୨୧</span>
+            <b>うちのこ</b>
+            <small>おしゃしんをみせてね ♡</small>
+          </div>
+
+          <img id="characterImage" alt="うちのこ" hidden>
+
         </div>
-        <div class="room-caption"><b id="activityLabel">のんびり過ごしているよ</b><small id="activityTime">今日も小さな一日</small></div>
+
+        <div class="room-caption">
+          <b id="activityLabel">のんびり過ごしているよ</b>
+          <small id="activityTime">きょうも小さな一日</small>
+        </div>
+
       </div>
+
       <div class="panel">
-        <div class="panel-title"><h3>この子の一日</h3><span class="tiny">時間に合わせて変化</span></div>
+        <div class="panel-title">
+          <h3>うちのこのいちにち</h3>
+          <span class="tiny">じかんにあわせて くらすよ ♡</span>
+        </div>
+
         <div class="timeline">
-          <div><time>朝</time><span>☀ 起きる・身支度</span></div>
-          <div><time>午前</time><span>♡ 歩いたり、過ごしたり</span></div>
-          <div><time>昼</time><span>♨ ごはん・お昼寝</span></div>
-          <div><time>夕方</time><span>✿ 起きて過ごす・ごはん</span></div>
-          <div><time>夜</time><span>☾ ゆらゆら・就寝</span></div>
+          <div>
+            <time>あさ</time>
+            <span>☀ おめざめ・おしたく</span>
+          </div>
+
+          <div>
+            <time>ごぜん</time>
+            <span>♡ おさんぽ・のんびり</span>
+          </div>
+
+          <div>
+            <time>おひる</time>
+            <span>♨ ごはん・おひるね</span>
+          </div>
+
+          <div>
+            <time>ごご</time>
+            <span>✿ おめざめ・ひとやすみ</span>
+          </div>
+
+          <div>
+            <time>ゆうがた</time>
+            <span>♡ ごはん・ゆったり</span>
+          </div>
+
+          <div>
+            <time>よる</time>
+            <span>☾ すやすや ねんね</span>
+          </div>
         </div>
-        <p class="tiny">今は仮の生活サイクル。ポーズ画像を登録できるように次の段階で拡張するよ。</p>
+
+        <p class="tiny">うちのこは、じぶんのペースで毎日を過ごしているよ ♡</p>
       </div>
+
       <div class="panel">
-        <h3>キャラクター画像</h3>
-        <p class="tiny">背景透過PNGがおすすめ。まずは1枚登録してみてね。</p>
-        <label class="upload-btn">画像を選ぶ<input id="characterUpload" type="file" accept="image/*" hidden></label>
-        <button class="text-btn danger" id="removeCharacter">画像を取り消す</button>
+        <h3>おしゃしんの登録</h3>
+        <p class="tiny">すきなイラストを登録してね。背景が透けているPNGもおすすめ ♡</p>
+
+        <label class="upload-btn">
+          おしゃしんをえらぶ ♡
+          <input id="characterUpload" type="file" accept="image/*" hidden>
+        </label>
+
+        <button class="text-btn danger" id="removeCharacter">おしゃしんをはずす</button>
       </div>
+
     </section>
 
+
+    <!-- おかいもの -->
     <section class="page" id="shopping">
-      <div class="section-heading"><div><p class="eyebrow">LITTLE SHOPPING NOTE</p><h2>買い物リスト</h2></div><span class="flower">✿</span></div>
-      <div class="panel"><form id="shoppingForm" class="inline-form"><input id="shoppingInput" maxlength="100" placeholder="買うもの…" required><button class="pink-btn">追加</button></form><ul id="shoppingList" class="todo-list"></ul></div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">little shopping note</p>
+          <h2>おかいもの</h2>
+        </div>
+        <span class="flower">✿</span>
+      </div>
+
+      <div class="panel">
+
+        <form id="shoppingForm" class="inline-form">
+          <input id="shoppingInput" maxlength="100" placeholder="なにを買う？" required>
+          <button class="pink-btn">追加 ♡</button>
+        </form>
+
+        <ul id="shoppingList" class="todo-list"></ul>
+
+      </div>
+
     </section>
 
+
+    <!-- おくすり -->
     <section class="page" id="meds">
-      <div class="section-heading"><div><p class="eyebrow">DAILY CHECK</p><h2>お薬記録</h2></div><span class="flower">✿</span></div>
-      <div class="panel"><p class="tiny">服用したかどうかを記録するためのチェック欄です。服用量やタイミングは処方内容に従ってね。</p><label for="medDate">日付</label><input type="date" id="medDate"><form id="medForm" class="inline-form"><input id="medName" maxlength="80" placeholder="記録名（例：朝のお薬）" required><button class="pink-btn">追加</button></form><ul id="medList" class="todo-list"></ul></div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">daily check</p>
+          <h2>おくすり</h2>
+        </div>
+        <span class="flower">✿</span>
+      </div>
+
+      <div class="panel">
+
+        <p class="tiny">飲めたかどうかを記録するところだよ ♡ お薬は処方された内容にそって飲んでね。</p>
+
+        <label for="medDate">ひづけ</label>
+        <input type="date" id="medDate">
+
+        <form id="medForm" class="inline-form">
+          <input id="medName" maxlength="80" placeholder="おくすりのなまえ" required>
+          <button class="pink-btn">追加 ♡</button>
+        </form>
+
+        <ul id="medList" class="todo-list"></ul>
+
+      </div>
+
     </section>
+
   </main>
 
-  <footer>♡ made for my little days ♡</footer>
+  <footer>♡ made with love for my little days ♡</footer>
+
 </div>
 
+
+<!-- よてい追加ダイアログ -->
 <dialog id="eventDialog">
   <form method="dialog" id="eventForm" class="dialog-card">
-    <div class="panel-title"><h3>予定を追加 ♡</h3><button class="close-btn" value="cancel" aria-label="閉じる">×</button></div>
-    <label for="eventTitle">予定</label><input id="eventTitle" maxlength="100" placeholder="例：病院" required>
-    <label for="eventDate">日付</label><input id="eventDate" type="date" required>
-    <label for="eventTime">時間</label><input id="eventTime" type="time">
-    <label for="eventMemo">メモ（任意）</label><textarea id="eventMemo" rows="3" placeholder="持ち物やメモ…"></textarea>
-    <button class="pink-btn full" id="saveEvent" value="default">保存する</button>
+
+    <div class="panel-title">
+      <h3>よていをふやす ♡</h3>
+      <button class="close-btn" value="cancel" aria-label="とじる">×</button>
+    </div>
+
+    <label for="eventTitle">なにをする？</label>
+    <input id="eventTitle" maxlength="100" placeholder="例：おでかけ" required>
+
+    <label for="eventDate">いつ？</label>
+    <input id="eventDate" type="date" required>
+
+    <label for="eventTime">なんじ？</label>
+    <input id="eventTime" type="time">
+
+    <label for="eventMemo">めも（なくてもいいよ）</label>
+    <textarea id="eventMemo" rows="3" placeholder="もちものや、わすれたくないこと…"></textarea>
+
+    <button class="pink-btn full" id="saveEvent" value="default">ほぞんする ♡</button>
+
   </form>
 </dialog>
 
+
+<!-- せってい -->
 <dialog id="settingsDialog">
   <form method="dialog" class="dialog-card">
-    <div class="panel-title"><h3>設定 ♡</h3><button class="close-btn" value="cancel">×</button></div>
-    <p class="tiny">この試作品は入力内容をこのブラウザ内に保存します。ブラウザのデータを消すと記録も消えるため、バックアップ機能は今後追加します。</p>
-    <button class="text-btn" id="exportData" type="button">データを書き出す</button>
-    <label class="upload-btn">背景画像を選ぶ<input id="backgroundUpload" type="file" accept="image/*" hidden></label>
-    <button class="text-btn danger" id="resetBackground" type="button">背景を初期状態に戻す</button>
+
+    <div class="panel-title">
+      <h3>せってい ♡</h3>
+      <button class="close-btn" value="cancel">×</button>
+    </div>
+
+    <p class="tiny">たいせつな記録は、この端末のブラウザに保存されるよ。ときどきバックアップをとっておこうね ♡</p>
+
+    <button class="text-btn" id="exportData" type="button">データをおもちかえり ♡</button>
+
+    <label class="upload-btn">
+      すきな背景にする ♡
+      <input id="backgroundUpload" type="file" accept="image/*" hidden>
+    </label>
+
+    <button class="text-btn danger" id="resetBackground" type="button">背景をもとにもどす</button>
+
   </form>
 </dialog>
+
 
 <script src="app.js"></script>
 </body>
