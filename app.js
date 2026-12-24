@@ -577,3 +577,4 @@ function renderCameos() {
     img.style.flexShrink = "0";
   });
 }
+renderCameos();
