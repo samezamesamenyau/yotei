@@ -1,0 +1,11 @@
+{
+  "name": "よてい",
+  "short_name": "よてい",
+  "lang": "ja",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff5f9",
+  "theme_color": "#fff5f9",
+  "description": "ちいさな毎日をかわいく記録するアプリ",
+  "icons": []
+}
