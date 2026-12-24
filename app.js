@@ -546,3 +546,34 @@ loadImages();
 updateActivity();
 
 setInterval(updateActivity, 60000);
+
+function renderCameos() {
+  const targets = [
+    $("#scheduleCameo"),
+    $(".diary-cameo")
+  ];
+
+  targets.forEach(box => {
+    if (!box) return;
+
+    let img = box.querySelector(".cameo-character");
+
+    if (!data.character) {
+      img?.remove();
+      return;
+    }
+
+    if (!img) {
+      img = document.createElement("img");
+      img.className = "cameo-character";
+      img.alt = "うちのこ";
+      box.prepend(img);
+    }
+
+    img.src = data.character;
+    img.style.width = "65px";
+    img.style.height = "75px";
+    img.style.objectFit = "contain";
+    img.style.flexShrink = "0";
+  });
+}
