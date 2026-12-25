@@ -447,35 +447,101 @@ function updateActivity() {
 // おしゃしん
 // ==============================
 
+function renderCameos() {
+  const targets = [
+    $("#scheduleCameo"),
+    $(".diary-cameo")
+  ];
+
+  const src = data.poses?.awake || data.character;
+  targets.forEach(box => {
+    if (!box) return;
+
+    let img = box.querySelector(".cameo-character");
+
+    if (!src) {
+      img?.remove();
+      return;
+    }
+
+    if (!img) {
+      img = document.createElement("img");
+      img.className = "cameo-character";
+      img.alt = "うちのこ";
+      box.prepend(img);
+    }
+
+    img.src = src;
+    img.style.width = "65px";
+    img.style.height = "75px";
+    img.style.objectFit = "contain";
+    img.style.flexShrink = "0";
+  });
+}
+
 function loadImages() {
-  if (data.character) {
-    $("#characterImage").src = data.character;
-    $("#characterImage").hidden = false;
+  const img = $("#characterImage");
+  const src = data.poses?.awake || data.character;
+
+  if (src) {
+    img.src = src;
+    img.hidden = false;
     $("#characterPlaceholder").hidden = true;
+  } else {
+    img.hidden = true;
+    $("#characterPlaceholder").hidden = false;
   }
 
   if (data.background) {
     document.body.style.backgroundImage = `url("${data.background}")`;
     document.body.classList.add("custom-bg");
   }
+
+  renderCameos();
 }
 
-$("#characterUpload").onchange = e => {
-  const f = e.target.files[0];
-  if (!f) return;
+$$("[data-pose]").forEach(input => {
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
 
-  const r = new FileReader();
+    const reader = new FileReader();
 
-  r.onload = () => {
-    data.character = r.result;
-    persist();
-    loadImages();
+    reader.onload = () => {
+      data.poses = data.poses || {};
+      data.poses[input.dataset.pose] = reader.result;
+
+      if (input.dataset.pose === "awake") {
+        data.character = reader.result;
+      }
+
+      persist();
+      loadImages();
+      updateActivity();
+    };
+
+    reader.readAsDataURL(file);
   };
-
-  r.readAsDataURL(f);
-};
+});
 
 $("#removeCharacter").onclick = () => {
+  data.character = "";
+  data.poses = {
+    awake: "",
+    eating: "",
+    resting: "",
+    sleeping: ""
+  };
+
+  persist();
+  loadImages();
+  updateActivity();
+
+  $$("[data-pose]").forEach(input => {
+    input.value = "";
+  });
+};
+ = () => {
   data.character = "";
   persist();
 
