@@ -781,3 +781,18 @@ footer {
     padding: 13px;
   }
 }
+
+/* うちのこページ：スマホでは縦並び */
+#character.active {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 16px !important;
+}
+
+#character > * {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
