@@ -715,3 +715,49 @@ if (title) title.textContent = name;
 }
 
 renderCharacterName();
+
+const routineDefaults = {
+  wake: "07:00",
+  lunch: "12:00",
+  rest: "14:00",
+  dinner: "19:00",
+  sleep: "22:00"
+};
+
+data.routine = { ...routineDefaults, ...(data.routine || {}) };
+
+function renderRoutine() {
+  const labels = {
+    wake: "☀ おめざめ・おしたく",
+    lunch: "♡ おひるごはん",
+    rest: "✿ ひとやすみ",
+    dinner: "♡ よるごはん",
+    sleep: "☾ すやすや ねんね"
+  };
+
+  $("#routineTimeline").innerHTML = Object.keys(labels).map(key => `
+    <div>
+      <time>${data.routine[key]}</time>
+      <span>${labels[key]}</span>
+    </div>
+  `).join("");
+
+  $("#wakeTime").value = data.routine.wake;
+  $("#lunchTime").value = data.routine.lunch;
+  $("#restTime").value = data.routine.rest;
+  $("#dinnerTime").value = data.routine.dinner;
+  $("#sleepTime").value = data.routine.sleep;
+}
+
+$("#saveRoutine").onclick = () => {
+  data.routine = {
+    wake: $("#wakeTime").value,
+    lunch: $("#lunchTime").value,
+    rest: $("#restTime").value,
+    dinner: $("#dinnerTime").value,
+    sleep: $("#sleepTime").value
+  };
+  persist();
+  renderRoutine();
+};
+
