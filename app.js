@@ -404,42 +404,57 @@ $("#saveDiary").onclick = () => {
 // うちのこ の一日
 // ==============================
 
+
 function updateActivity() {
   const h = new Date().getHours();
 
-  let label, time;
+  let label, time, pose;
 
   if (h >= 5 && h < 9) {
     label = "あさの おしたく中 ♡";
     time = "おひさまが のぼってきたよ";
-
+    pose = "awake";
   } else if (h >= 9 && h < 12) {
     label = "のんびり おさんぽ中";
     time = "きょうも ゆったり";
-
+    pose = "awake";
   } else if (h >= 12 && h < 14) {
     label = "おひるごはんの時間 ♡";
     time = "おなかが すいちゃった";
-
+    pose = "eating";
   } else if (h >= 14 && h < 16) {
     label = "すやすや おひるね中……";
     time = "ふわふわ ゆめのなか";
-
+    pose = "sleeping";
   } else if (h >= 16 && h < 19) {
     label = "おめめが さめたみたい";
     time = "ごごの のんびり時間";
-
+    pose = "resting";
   } else if (h >= 19 && h < 21) {
     label = "よるごはんの時間 ♡";
     time = "もぐもぐ おいしいね";
-
+    pose = "eating";
   } else {
     label = "すやすや ねんね中……";
     time = "おやすみ、いいゆめを ♡";
+    pose = "sleeping";
   }
 
   $("#activityLabel").textContent = label;
   $("#activityTime").textContent = time;
+
+  const src = data.poses?.[pose] || data.poses?.awake || data.character;
+
+  if (src) {
+    $("#characterImage").src = src;
+    $("#characterImage").hidden = false;
+    $("#characterPlaceholder").hidden = true;
+  } else {
+    $("#characterImage").hidden = true;
+    $("#characterPlaceholder").hidden = false;
+  }
+}
+
 }
 
 
