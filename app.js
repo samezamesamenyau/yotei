@@ -29,6 +29,7 @@ let data = Object.assign({
   shopping: [],
   meds: {},
   character: "",
+  characterName: "うちのこ",
   background: ""
 }, read());
 
@@ -659,3 +660,43 @@ function renderCameos() {
   });
 }
 renderCameos();
+// キャラクターの名前
+const nameInput = $("#characterNameInput");
+const nameStatus = $("#characterNameStatus");
+
+nameInput.value = data.characterName || "うちのこ";
+
+$("#saveCharacterName").onclick = () => {
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    nameStatus.textContent = "おなまえを入力してね ♡";
+    return;
+  }
+
+  data.characterName = name;
+  persist();
+
+  nameStatus.textContent = `${name}ちゃん、よろしくね ♡`;
+  renderCharacterName();
+};
+
+function renderCharacterName() {
+  const name = data.characterName || "うちのこ";
+
+  const placeholder = $("#characterPlaceholder");
+  const cameoNames = document.querySelectorAll(".cameo b");
+
+  if (placeholder) {
+    const label = placeholder.querySelector("b");
+    if (label) label.textContent = name;
+  }
+
+  cameoNames.forEach(el => {
+    if (el.textContent.includes("ここにいたの？")) {
+      el.textContent = `${name}がここにいたよ ♡`;
+    }
+  });
+}
+
+renderCharacterName();
