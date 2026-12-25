@@ -683,7 +683,8 @@ $("#saveCharacterName").onclick = () => {
 
 function renderCharacterName() {
   const name = data.characterName || "うちのこ";
-
+const title = $("#characterPageTitle");
+if (title) title.textContent = name;
   const placeholder = $("#characterPlaceholder");
   const cameoNames = document.querySelectorAll(".cameo b");
 
