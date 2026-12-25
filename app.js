@@ -683,7 +683,21 @@ $("#saveCharacterName").onclick = () => {
 
 function renderCharacterName() {
   const name = data.characterName || "うちのこ";
-const title = $("#characterPageTitle");
+const description = document.querySelector("#scheduleCameo p");
+if (description) {
+  description.textContent = `${name}も、きょうをのんびり過ごしているみたい ♡`;
+}
+
+const diaryCameo = document.querySelector(".diary-cameo b");
+if (diaryCameo) {
+  diaryCameo.textContent = `${name}と過ごす しずかな午後`;
+}
+
+const diaryDescription = document.querySelector(".diary-cameo p");
+if (diaryDescription) {
+  diaryDescription.textContent = `${name}も、にっき帳のそばでひと休み。`;
+}
+  const title = $("#characterPageTitle");
 if (title) title.textContent = name;
   const placeholder = $("#characterPlaceholder");
   const cameoNames = document.querySelectorAll(".cameo b");
