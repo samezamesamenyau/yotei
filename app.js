@@ -572,15 +572,6 @@ $("#removeCharacter").onclick = () => {
     input.value = "";
   });
 };
- = () => {
-  data.character = "";
-  persist();
-
-  $("#characterImage").hidden = true;
-  $("#characterImage").removeAttribute("src");
-  $("#characterPlaceholder").hidden = false;
-};
-
 $("#backgroundUpload").onchange = e => {
   const f = e.target.files[0];
   if (!f) return;
@@ -644,36 +635,6 @@ updateActivity();
 
 setInterval(updateActivity, 60000);
 
-function renderCameos() {
-  const targets = [
-    $("#scheduleCameo"),
-    $(".diary-cameo")
-  ];
-
-  targets.forEach(box => {
-    if (!box) return;
-
-    let img = box.querySelector(".cameo-character");
-
-    if (!data.character) {
-      img?.remove();
-      return;
-    }
-
-    if (!img) {
-      img = document.createElement("img");
-      img.className = "cameo-character";
-      img.alt = "うちのこ";
-      box.prepend(img);
-    }
-
-    img.src = data.character;
-    img.style.width = "65px";
-    img.style.height = "75px";
-    img.style.objectFit = "contain";
-    img.style.flexShrink = "0";
-  });
-}
 renderCameos();
 // キャラクターの名前
 const nameInput = $("#characterNameInput");
@@ -730,52 +691,6 @@ if (title) title.textContent = name;
 }
 
 renderCharacterName();
-
-const routineDefaults = {
-  wake: "07:00",
-  lunch: "12:00",
-  rest: "14:00",
-  dinner: "19:00",
-  sleep: "22:00"
-};
-
-data.routine = { ...routineDefaults, ...(data.routine || {}) };
-
-function renderRoutine() {
-  const labels = {
-    wake: "☀ おめざめ・おしたく",
-    lunch: "♡ おひるごはん",
-    rest: "✿ ひとやすみ",
-    dinner: "♡ よるごはん",
-    sleep: "☾ すやすや ねんね"
-  };
-
-  $("#routineTimeline").innerHTML = Object.keys(labels).map(key => `
-    <div>
-      <time>${data.routine[key]}</time>
-      <span>${labels[key]}</span>
-    </div>
-  `).join("");
-
-  $("#wakeTime").value = data.routine.wake;
-  $("#lunchTime").value = data.routine.lunch;
-  $("#restTime").value = data.routine.rest;
-  $("#dinnerTime").value = data.routine.dinner;
-  $("#sleepTime").value = data.routine.sleep;
-}
-
-$("#saveRoutine").onclick = () => {
-  data.routine = {
-    wake: $("#wakeTime").value,
-    lunch: $("#lunchTime").value,
-    rest: $("#restTime").value,
-    dinner: $("#dinnerTime").value,
-    sleep: $("#sleepTime").value
-  };
-  persist();
-  renderRoutine();
-};
-
 
 // うちのこの生活時間 ♡
 const routineDefaults = {
