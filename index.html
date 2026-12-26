@@ -144,126 +144,104 @@
     </section>
 
 
-    <!-- うちのこ -->
-    <section class="page" id="character">
-
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">a little life</p>
-          <h2 id="characterPageTitle">うちのこ</h2>
-        </div>
-        <span class="flower">✿</span>
-      </div>
-
-      <div class="room-card">
-
-        <div class="room-window">
-          <span>☼</span>
-          <span>♡</span>
-        </div>
-
-        <div class="room-art" id="characterStage">
-
-          <div class="placeholder-character" id="characterPlaceholder">
-            <span>୨୧</span>
-            <b>うちのこ</b>
-            <small>おしゃしんをみせてね ♡</small>
-          </div>
-
-          <img id="characterImage" alt="うちのこ" hidden>
-
-        </div>
-
-        <div class="room-caption">
-          <b id="activityLabel">のんびり過ごしているよ</b>
-          <small id="activityTime">きょうも小さな一日</small>
-        </div>
-
-      </div>
-
-      <div class="panel">
-        <div class="panel-title">
-          <h3>うちのこのいちにち</h3>
   
-<div class="panel">
-  <div class="panel-title">
-    <h3 id="routineTitle">いちにちのすごしかた ♡</h3>
+<!-- うちのこ -->
+<section class="page" id="character">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">a little life</p>
+      <h2 id="characterPageTitle">うちのこ</h2>
+    </div>
+    <span class="flower">✿</span>
   </div>
-  <div class="timeline" id="routineTimeline"></div>
-</div>
 
-<div class="panel">
-  <div class="panel-title">
-    <h3>せいかつ時間の設定 ♡</h3>
-  </div>
-  <label>おきる時間</label>
-  <input type="time" id="wakeTime" value="07:00">
-
-  <label>おひるごはん</label>
-  <input type="time" id="lunchTime" value="12:00">
-
-  <label>ひとやすみ</label>
-  <input type="time" id="restTime" value="14:00">
-
-  <label>よるごはん</label>
-  <input type="time" id="dinnerTime" value="19:00">
-
-  <label>ねる時間</label>
-  <input type="time" id="sleepTime" value="22:00">
-
-  <button class="pink-btn full" id="saveRoutine">じかんをほぞん ♡</button>
-</div>
-
-        <h3>おしゃしんの登録</h3>
-        
-<div class="panel">
-  
-<div class="panel-title">
-  <h3>なまえをつける ♡</h3>
-</div>
-<input id="characterNameInput" maxlength="20" placeholder="すきなおなまえを入力してね">
-<button class="pink-btn full" id="saveCharacterName">なまえをほぞん ♡</button>
-<p class="tiny" id="characterNameStatus">いつでも変更できるよ ♡</p>
-
-  <div class="panel-title">
-    <h3>うちのこのポーズ ♡</h3>
-  </div>
-  <p class="tiny">時間にあわせて姿がかわるよ。すきなおしゃしんを登録してね。</p>
-
-  <label class="upload-btn">
-    ふだんのおしゃしん
-    <input data-pose="awake" type="file" accept="image/*" hidden>
-  </label>
-
-  <label class="upload-btn">
-    ごはんのおしゃしん
-    <input data-pose="eating" type="file" accept="image/*" hidden>
-  </label>
-
-  <label class="upload-btn">
-    ひとやすみのおしゃしん
-    <input data-pose="resting" type="file" accept="image/*" hidden>
-  </label>
-
-  <label class="upload-btn">
-    ねんねのおしゃしん
-    <input data-pose="sleeping" type="file" accept="image/*" hidden>
-  </label>
-
-  <button class="text-btn danger" id="removeCharacter">おしゃしんをはずす</button>
-</div>
-
-        <p class="tiny">すきなイラストを登録してね。背景が透けているPNGもおすすめ ♡</p>
-
-        <label class="upload-btn">
-          おしゃしんをえらぶ ♡
-          <input id="characterUpload" type="file" accept="image/*" hidden>
-        </label>
-
-        <button class="text-btn danger" id="removeCharacter">おしゃしんをはずす</button>
+  <div class="room-card">
+    <div class="room-window">
+      <span>☼</span>
+      <span>♡</span>
+    </div>
+    <div class="room-art" id="characterStage">
+      <div class="placeholder-character" id="characterPlaceholder">
+        <span>୨୧</span>
+        <b>うちのこ</b>
+        <small>おしゃしんをみせてね ♡</small>
       </div>
+      <img id="characterImage" alt="うちのこ" hidden>
+    </div>
+    <div class="room-caption">
+      <b id="activityLabel">のんびり過ごしているよ</b>
+      <small id="activityTime">きょうも小さな一日</small>
+    </div>
+  </div>
 
-    </section>
+  <div class="panel">
+    <div class="panel-title">
+      <h3 id="routineTitle">いちにちのすごしかた ♡</h3>
+    </div>
+    <div class="timeline" id="routineTimeline"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <h3>せいかつ時間の設定 ♡</h3>
+    </div>
+    <label>おきる時間</label>
+    <input type="time" id="wakeTime" value="07:00">
+
+    <label>おひるごはん</label>
+    <input type="time" id="lunchTime" value="12:00">
+
+    <label>ひとやすみ</label>
+    <input type="time" id="restTime" value="14:00">
+
+    <label>よるごはん</label>
+    <input type="time" id="dinnerTime" value="19:00">
+
+    <label>ねる時間</label>
+    <input type="time" id="sleepTime" value="22:00">
+
+    <button class="pink-btn full" id="saveRoutine">じかんをほぞん ♡</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <h3>なまえをつける ♡</h3>
+    </div>
+    <input id="characterNameInput" maxlength="20" placeholder="すきなおなまえを入力してね">
+    <button class="pink-btn full" id="saveCharacterName">なまえをほぞん ♡</button>
+    <p class="tiny" id="characterNameStatus">いつでも変更できるよ ♡</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">
+      <h3>うちのこのポーズ ♡</h3>
+    </div>
+    <p class="tiny">時間にあわせて姿がかわるよ。すきなおしゃしんを登録してね。</p>
+
+    <label class="upload-btn">
+      ふだんのおしゃしん
+      <input data-pose="awake" type="file" accept="image/*" hidden>
+    </label>
+
+    <label class="upload-btn">
+      ごはんのおしゃしん
+      <input data-pose="eating" type="file" accept="image/*" hidden>
+    </label>
+
+    <label class="upload-btn">
+      ひとやすみのおしゃしん
+      <input data-pose="resting" type="file" accept="image/*" hidden>
+    </label>
+
+    <label class="upload-btn">
+      ねんねのおしゃしん
+      <input data-pose="sleeping" type="file" accept="image/*" hidden>
+    </label>
+
+    <button class="text-btn danger" id="removeCharacter">おしゃしんをはずす</button>
+  </div>
+</section>
+
 
 
     <!-- おかいもの -->
