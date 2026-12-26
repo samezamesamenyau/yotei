@@ -407,31 +407,47 @@ $("#saveDiary").onclick = () => {
 
 
 function updateActivity() {
-  const h = new Date().getHours();
+  const routine = {
+    wake: "07:00",
+    lunch: "12:00",
+    rest: "14:00",
+    dinner: "19:00",
+    sleep: "22:00",
+    ...(data.routine || {})
+  };
+
+  const toMinutes = value => {
+    const [h, m] = value.split(":").map(Number);
+    return h * 60 + m;
+  };
+
+  const now = new Date();
+  const current = now.getHours() * 60 + now.getMinutes();
+
+  const isBetween = (start, end) => {
+    const s = toMinutes(routine[start]);
+    const e = toMinutes(routine[end]);
+
+    return s < e
+      ? current >= s && current < e
+      : current >= s || current < e;
+  };
 
   let label, time, pose;
 
-  if (h >= 5 && h < 9) {
+  if (isBetween("wake", "lunch")) {
     label = "あさの おしたく中 ♡";
     time = "おひさまが のぼってきたよ";
     pose = "awake";
-  } else if (h >= 9 && h < 12) {
-    label = "のんびり おさんぽ中";
-    time = "きょうも ゆったり";
-    pose = "awake";
-  } else if (h >= 12 && h < 14) {
+  } else if (isBetween("lunch", "rest")) {
     label = "おひるごはんの時間 ♡";
     time = "おなかが すいちゃった";
     pose = "eating";
-  } else if (h >= 14 && h < 16) {
-    label = "すやすや おひるね中……";
-    time = "ふわふわ ゆめのなか";
-    pose = "sleeping";
-  } else if (h >= 16 && h < 19) {
-    label = "おめめが さめたみたい";
+  } else if (isBetween("rest", "dinner")) {
+    label = "ひとやすみ中 ♡";
     time = "ごごの のんびり時間";
     pose = "resting";
-  } else if (h >= 19 && h < 21) {
+  } else if (isBetween("dinner", "sleep")) {
     label = "よるごはんの時間 ♡";
     time = "もぐもぐ おいしいね";
     pose = "eating";
@@ -456,7 +472,6 @@ function updateActivity() {
   }
 }
 
-}
 
 
 // ==============================
